@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARDUS Eğitim Portalı | Yetişkin Eğitimi Modülü</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        pardus: {
+                            gold: '#F59E0B',
+                            dark: '#0F172A',
+                            slate: '#1E293B',
+                            accent: '#3B82F6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Özel Kaydırma Çubuğu ve Yumuşak Geçişler */
+        html { scroll-behavior: smooth; }
+        .tab-active {
+            border-bottom: 3px solid #F59E0B;
+            color: #F59E0B;
+            font-weight: 600;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        /* Terminal Animasyonu */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- Üst Navigasyon Çubuğu -->
+    <header class="sticky top-0 z-50 bg-slate-900 text-white shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo ve Başlık -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-amber-600 rounded-xl flex items-center justify-center shadow-md">
+                        <i data-lucide="cpu" class="w-6 h-6 text-slate-900"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight text-white">PARDUS <span class="text-amber-400">AKADEMİ</span></span>
+                        <span class="hidden sm:inline-block text-xs text-slate-400 block -mt-1">Yetişkin Eğitimi Etkileşimli Ders Materyali</span>
+                    </div>
+                </div>
+
+                <!-- İlerleme Durumu Göstergesi -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex flex-col items-end">
+                        <span class="text-xs text-slate-400">Eğitim İlerlemesi</span>
+                        <div class="w-36 h-2 bg-slate-700 rounded-full mt-1 overflow-hidden">
+                            <div id="progress-bar" class="h-full bg-amber-400 transition-all duration-500" style="width: 20%;"></div>
+                        </div>
+                    </div>
+                    <span id="progress-text" class="text-xs font-bold bg-slate-800 text-amber-400 px-3 py-1.5 rounded-lg border border-slate-700">Modül 1/5</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Giriş / Hero Alanı (Andragojik Motivasyon) -->
+    <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-12 sm:py-16 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center space-x-2 bg-amber-500/10 border border-amber-500/30 text-amber-300 px-3 py-1 rounded-full text-xs font-semibold">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        <span>TÜBİTAK ULAKBİM • Milli İşletim Sistemi Eğitimi</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                        Dijital Özgürlüğe Geçiş: <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">PARDUS İşletim Sistemi</span>
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Yetişkin öğrenenler için özel olarak tasarlanan bu modülde; alışkanlıklarınızı terk etmeden, mevcut bilgisayar becerilerinizi kullanarak açık kaynak dünyasına ve PARDUS'a nasıl kolayca uyum sağlayacağınızı adım adım keşfedeceksiniz.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#egitim-alani" class="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-6 py-3 rounded-xl shadow-lg transition flex items-center space-x-2">
+                            <span>Eğitime Başla</span>
+                            <i data-lucide="arrow-down-circle" class="w-5 h-5"></i>
+                        </a>
+                        <button onclick="openModal('egitmen-notu')" class="bg-slate-800 hover:bg-slate-700 text-white font-medium px-5 py-3 rounded-xl border border-slate-700 transition flex items-center space-x-2">
+                            <i data-lucide="book-open" class="w-5 h-5 text-amber-400"></i>
+                            <span>Eğitmen Rehberi & Kazanımlar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bilgi Kartı: Neden Öğrenmeliyim? -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 shadow-2xl space-y-4">
+                        <h3 class="text-lg font-bold text-amber-400 flex items-center space-x-2">
+                            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                            <span>Bu Eğitim Size Ne Kazandırır?</span>
+                        </h3>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><strong>Maliyet ve Lisans Özgürlüğü:</strong> Yasal lisans endişesi olmadan tüm kurum ve ev bilgisayarlarında ücretsiz kullanım.</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><strong>Yüksek Güvenlik:</strong> Virüs ve fidye yazılımlarına karşı mimari olarak çok daha dayanıklı bir sistem.</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><strong>Eski Bilgisayarlara Yeni Hayat:</strong> Düşük sistem kaynaklarıyla yüksek performanslı çalışma imkânı.</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span><strong>Kurumsal Uyum:</strong> Kamu kurumları, belediyeler ve okullarda yaygınlaşan dijital altyapıya tam hakimiyet.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ana Etkileşimli Eğitim Alanı -->
+    <main id="egitim-alani" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Modül Navigasyon Sekmeleri -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 mb-8 overflow-x-auto">
+            <nav class="flex min-w-max border-b border-slate-200 px-2" aria-label="Modüller">
+                <button onclick="switchModule(1)" id="tab-1" class="tab-btn tab-active px-5 py-4 text-sm flex items-center space-x-2 transition">
+                    <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold">1</span>
+                    <span>Tanışma & Temel Kavramlar</span>
+                </button>
+                <button onclick="switchModule(2)" id="tab-2" class="tab-btn px-5 py-4 text-sm text-slate-600 hover:text-slate-900 flex items-center space-x-2 transition">
+                    <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold">2</span>
+                    <span>Masaüstü & Arayüz</span>
+                </button>
+                <button onclick="switchModule(3)" id="tab-3" class="tab-btn px-5 py-4 text-sm text-slate-600 hover:text-slate-900 flex items-center space-x-2 transition">
+                    <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold">3</span>
+                    <span>Alışkanlık Köprüsü (Yazılımlar)</span>
+                </button>
+                <button onclick="switchModule(4)" id="tab-4" class="tab-btn px-5 py-4 text-sm text-slate-600 hover:text-slate-900 flex items-center space-x-2 transition">
+                    <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold">4</span>
+                    <span>Uygulamalı Uçbirim (Terminal)</span>
+                </button>
+                <button onclick="switchModule(5)" id="tab-5" class="tab-btn px-5 py-4 text-sm text-slate-600 hover:text-slate-900 flex items-center space-x-2 transition">
+                    <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold">5</span>
+                    <span>Öz Değerlendirme Sınavı</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- MODÜL 1: TANIŞMA & TEMEL KAVRAMLAR -->
+        <section id="module-1" class="module-content space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 pb-5 mb-6 gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Modül 01</span>
+                        <h2 class="text-2xl font-bold text-slate-900 mt-1">PARDUS Nedir? Özgür Yazılım Felsefesi</h2>
+                    </div>
+                    <span class="inline-flex items-center space-x-1.5 text-xs bg-blue-50 text-blue-700 px-3 py-1.5 rounded-lg font-medium">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        <span>Tahmini Süre: 10 Dakika</span>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                    <div class="space-y-4 text-slate-600 leading-relaxed">
+                        <p>
+                            <strong>PARDUS</strong>, TÜBİTAK ULAKBİM tarafından geliştirilen, <strong>Debian GNU/Linux</strong> tabanlı, açık kaynak kodlu ve ücretsiz bir işletim sistemidir. Adını Anadolu'da yaşamış olan ve nesli tükenme tehlikesi altındaki <em>Anadolu Parsı'ndan (Panthera pardus tulliana)</em> alır.
+                        </p>
+                        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl">
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Yetişkin Öğrenenler İçin Kritik Bilgi: "Ücretsiz" Ne Demektir?</h4>
+                            <p class="text-sm text-slate-700">
+                                Özgür yazılım sadece "bedava" demek değildir. Kullanıcılara yazılımı <strong>çalıştırma, inceleme, değiştirme ve dağıtma</strong> özgürlüğü verir. Arkasında gizli bir abonelik veya deneme süresi yoktur.
+                            </p>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 pt-2">Doğru Bilinen Yanlışlar (Mitler ve Gerçekler)</h3>
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <p class="text-xs font-bold text-rose-600 uppercase">Yanlış İnanış:</p>
+                                <p class="text-sm font-medium text-slate-800 mb-2">"Pardus kullanmak için bilgisayar mühendisi olmak ve sürekli kod yazmak gerekir."</p>
+                                <p class="text-xs font-bold text-emerald-600 uppercase">Gerçek:</p>
+                                <p class="text-sm text-slate-600">Günümüz Pardus sürümleri (XFCE ve GNOME arayüzleri) tıpkı alıştığınız diğer işletim sistemleri gibi fare ile kolayca yönetilir. Kod yazmanıza hiç gerek yoktur.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <p class="text-xs font-bold text-rose-600 uppercase">Yanlış İnanış:</p>
+                                <p class="text-sm font-medium text-slate-800 mb-2">"Word, Excel belgelerimi açamam, yazıcım çalışmaz."</p>
+                                <p class="text-xs font-bold text-emerald-600 uppercase">Gerçek:</p>
+                                <p class="text-sm text-slate-600">Pardus içindeki LibreOffice ile tüm .docx, .xlsx, .pptx dosyalarınızı açıp düzenleyebilirsiniz. Güncel yazıcıların %95'i sürücü kurmadan otomatik tanınır.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Etkileşimli Kavram Kartları -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 space-y-5">
+                        <h3 class="text-lg font-bold text-amber-400 flex items-center space-x-2">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                            <span>Pardus Ekosistemini Tanıyalım (Tıklayın)</span>
+                        </h3>
+                        <p class="text-xs text-slate-400">Aşağıdaki kavramların üzerine tıklayarak yetişkin eğitimi bağlamındaki açıklamalarını inceleyin.</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button onclick="showConcept('debian')" class="concept-btn text-left p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 transition focus:ring-2 focus:ring-amber-400">
+                                <div class="font-bold text-amber-300 text-sm">Debian Tabanı</div>
+                                <div class="text-xs text-slate-400 mt-1">Sağlamlık ve Kararlılık</div>
+                            </button>
+                            <button onclick="showConcept('depo')" class="concept-btn text-left p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 transition focus:ring-2 focus:ring-amber-400">
+                                <div class="font-bold text-emerald-300 text-sm">Yazılım Deposu</div>
+                                <div class="text-xs text-slate-400 mt-1">Güvenli Uygulama Merkezi</div>
+                            </button>
+                            <button onclick="showConcept('xfce')" class="concept-btn text-left p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 transition focus:ring-2 focus:ring-amber-400">
+                                <div class="font-bold text-blue-300 text-sm">XFCE & GNOME</div>
+                                <div class="text-xs text-slate-400 mt-1">Masaüstü Ortamları</div>
+                            </button>
+                            <button onclick="showConcept('etap')" class="concept-btn text-left p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 transition focus:ring-2 focus:ring-amber-400">
+                                <div class="font-bold text-purple-300 text-sm">Pardus ETAP</div>
+                                <div class="text-xs text-slate-400 mt-1">Etkileşimli Tahta Arayüzü</div>
+                            </button>
+                        </div>
+
+                        <div id="concept-detail" class="p-4 rounded-xl bg-slate-800/90 border border-amber-500/40 text-sm text-slate-200 min-h-[110px]">
+                            <strong class="text-amber-400 block mb-1">Debian Tabanı Nedir?</strong>
+                            Dünyanın en kararlı ve güvenli Linux dağıtımlarından biri olan Debian altyapısı kullanılır. Bu sayede bilgisayarınız yıllarca yavaşlamadan ve çökmeden çalışır.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-end">
+                    <button onclick="switchModule(2)" class="bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-xl font-semibold text-sm flex items-center space-x-2 transition">
+                        <span>Sonraki Modül: Masaüstü & Arayüz</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODÜL 2: MASAÜSTÜ & ARAYÜZ SİMÜLASYONU -->
+        <section id="module-2" class="module-content hidden space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 pb-5 mb-6 gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Modül 02</span>
+                        <h2 class="text-2xl font-bold text-slate-900 mt-1">Etkileşimli PARDUS XFCE Masaüstü Keşfi</h2>
+                    </div>
+                    <span class="text-xs bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-lg font-medium">
+                        İpucu: Aşağıdaki simüle edilmiş masaüstündeki öğelere tıklayın!
+                    </span>
+                </div>
+
+                <!-- Etkileşimli Masaüstü Simülasyonu -->
+                <div class="rounded-2xl overflow-hidden border-4 border-slate-800 shadow-2xl bg-gradient-to-br from-sky-900 via-slate-800 to-indigo-950 text-white relative">
+                    <!-- Masaüstü İkonları Alanı -->
+                    <div class="p-6 sm:p-8 min-h-[340px] grid grid-cols-2 sm:grid-cols-4 gap-6 content-start">
+                        <!-- İkon 1: Ev Dizini -->
+                        <button onclick="inspectDesktop('home')" class="group flex flex-col items-center p-3 rounded-xl hover:bg-white/10 transition text-center">
+                            <div class="w-14 h-14 bg-amber-500/20 border border-amber-400/50 rounded-2xl flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                                <i data-lucide="folder-heart" class="w-8 h-8 text-amber-400"></i>
+                            </div>
+                            <span class="text-xs font-medium drop-shadow">Ev Dizini (/home)</span>
+                        </button>
+
+                        <!-- İkon 2: Pardus Mağaza -->
+                        <button onclick="inspectDesktop('store')" class="group flex flex-col items-center p-3 rounded-xl hover:bg-white/10 transition text-center">
+                            <div class="w-14 h-14 bg-emerald-500/20 border border-emerald-400/50 rounded-2xl flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                                <i data-lucide="shopping-bag" class="w-8 h-8 text-emerald-400"></i>
+                            </div>
+                            <span class="text-xs font-medium drop-shadow">Pardus Mağaza</span>
+                        </button>
+
+                        <!-- İkon 3: Dosya Sistemi -->
+                        <button onclick="inspectDesktop('root')" class="group flex flex-col items-center p-3 rounded-xl hover:bg-white/10 transition text-center">
+                            <div class="w-14 h-14 bg-blue-500/20 border border-blue-400/50 rounded-2xl flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                                <i data-lucide="hard-drive" class="w-8 h-8 text-blue-400"></i>
+                            </div>
+                            <span class="text-xs font-medium drop-shadow">Dosya Sistemi (/)</span>
+                        </button>
+
+                        <!-- İkon 4: Çöp Kutusu -->
+                        <button onclick="inspectDesktop('trash')" class="group flex flex-col items-center p-3 rounded-xl hover:bg-white/10 transition text-center">
+                            <div class="w-14 h-14 bg-rose-500/20 border border-rose-400/50 rounded-2xl flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                                <i data-lucide="trash-2" class="w-8 h-8 text-rose-400"></i>
+                            </div>
+                            <span class="text-xs font-medium drop-shadow">Çöp Kutusu</span>
+                        </button>
+                    </div>
+
+                    <!-- Alt Panel (Görev Çubuğu) -->
+                    <div class="bg-slate-950/90 backdrop-blur border-t border-slate-700 px-4 py-2.5 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <button onclick="inspectDesktop('menu')" class="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-3 py-1.5 rounded-lg text-xs flex items-center space-x-1.5 transition">
+                                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                                <span>Uygulamalar</span>
+                            </button>
+                            <button onclick="inspectDesktop('browser')" class="p-1.5 rounded-lg hover:bg-slate-800 text-sky-400" title="Firefox Tarayıcı">
+                                <i data-lucide="globe" class="w-5 h-5"></i>
+                            </button>
+                            <button onclick="inspectDesktop('office')" class="p-1.5 rounded-lg hover:bg-slate-800 text-emerald-400" title="LibreOffice">
+                                <i data-lucide="file-text" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-3 text-xs text-slate-300">
+                            <button onclick="inspectDesktop('tray')" class="flex items-center space-x-2 hover:bg-slate-800 px-2 py-1 rounded">
+                                <i data-lucide="wifi" class="w-4 h-4 text-emerald-400"></i>
+                                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                <span class="font-mono">14:30</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seçilen Masaüstü Öğesi Açıklama Kutusu -->
+                <div id="desktop-info-box" class="mt-6 p-5 rounded-xl bg-amber-50 border border-amber-200 flex items-start space-x-4">
+                    <div class="p-2.5 bg-amber-500 text-white rounded-xl shrink-0">
+                        <i data-lucide="mouse-pointer-click" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 id="desktop-info-title" class="font-bold text-slate-900 text-base">Bir Masaüstü Öğesi Seçin</h4>
+                        <p id="desktop-info-desc" class="text-sm text-slate-700 mt-1">
+                            Yukarıdaki simüle edilmiş PARDUS masaüstünde yer alan <strong>Uygulamalar</strong> butonuna, <strong>Ev Dizini</strong> klasörüne veya <strong>Pardus Mağaza</strong> simgesine tıklayarak Windows'taki karşılıklarını ve işlevlerini görebilirsiniz.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between">
+                    <button onclick="switchModule(1)" class="text-slate-600 hover:text-slate-900 px-4 py-2.5 rounded-xl font-medium text-sm flex items-center space-x-2">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Önceki Modül</span>
+                    </button>
+                    <button onclick="switchModule(3)" class="bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-xl font-semibold text-sm flex items-center space-x-2 transition">
+                        <span>Sonraki Modül: Alışkanlık Köprüsü</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODÜL 3: ALIŞKANLIK KÖPRÜSÜ (YAZILIM EŞLEŞTİRME) -->
+        <section id="module-3" class="module-content hidden space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-100 pb-5 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Modül 03 • Andragojik Uyum</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1">"Eski Alışkanlıklarım Ne Olacak?" Yazılım Dönüşüm Rehberi</h2>
+                    <p class="text-sm text-slate-600 mt-1">Yetişkinlerin yeni bir sisteme geçerken en çok zorlandığı konu, alıştıkları programları bulamamaktır. Kategori seçerek PARDUS'taki güçlü ve ücretsiz alternatifleri keşfedin.</p>
+                </div>
+
+                <!-- Kategori Filtreleri -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button onclick="filterSoftware('all')" class="sw-filter active bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-semibold transition">Tümü</button>
+                    <button onclick="filterSoftware('ofis')" class="sw-filter bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold transition">Ofis & Belge</button>
+                    <button onclick="filterSoftware('internet')" class="sw-filter bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold transition">İnternet & İletişim</button>
+                    <button onclick="filterSoftware('medya')" class="sw-filter bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold transition">Görsel & Çoklu Ortam</button>
+                    <button onclick="filterSoftware('sistem')" class="sw-filter bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold transition">Sistem & PDF</button>
+                </div>
+
+                <!-- Karşılaştırma Tablosu / Kartları -->
+                <div id="software-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- JS ile doldurulacak -->
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between">
+                    <button onclick="switchModule(2)" class="text-slate-600 hover:text-slate-900 px-4 py-2.5 rounded-xl font-medium text-sm flex items-center space-x-2">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Önceki Modül</span>
+                    </button>
+                    <button onclick="switchModule(4)" class="bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-xl font-semibold text-sm flex items-center space-x-2 transition">
+                        <span>Sonraki Modül: Uçbirim Deneyimi</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODÜL 4: ETKİLEŞİMLİ UÇBİRİM (TERMİNAL) SİMÜLATÖRÜ -->
+        <section id="module-4" class="module-content hidden space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-100 pb-5 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Modül 04 • Uygulamalı Atölye</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1">Korkulan Siyah Ekranı Tanıyalım: PARDUS Uçbirim</h2>
+                    <p class="text-sm text-slate-600 mt-1">Günlük kullanımda zorunlu olmasa da, temel birkaç komut bilmek sizi bilgisayarına tam hakim bir kullanıcı yapar. Aşağıdaki komut butonlarına tıklayarak veya yazarak deneyin.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Görev ve Hazır Komutlar -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider">Deneyebileceğiniz Temel Komutlar</h3>
+                        
+                        <div class="space-y-2.5">
+                            <button onclick="runTerminalCmd('pwd')" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50/50 transition group">
+                                <div class="flex justify-between items-center">
+                                    <code class="font-mono font-bold text-amber-700 text-sm">pwd</code>
+                                    <span class="text-xs bg-slate-100 group-hover:bg-amber-200 text-slate-700 px-2 py-0.5 rounded">Çalıştır</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">Şu an hangi klasörde (dizinde) olduğunuzu gösterir.</p>
+                            </button>
+
+                            <button onclick="runTerminalCmd('ls')" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50/50 transition group">
+                                <div class="flex justify-between items-center">
+                                    <code class="font-mono font-bold text-amber-700 text-sm">ls</code>
+                                    <span class="text-xs bg-slate-100 group-hover:bg-amber-200 text-slate-700 px-2 py-0.5 rounded">Çalıştır</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">Bulunduğunuz klasördeki dosya ve alt klasörleri listeler.</p>
+                            </button>
+
+                            <button onclick="runTerminalCmd('sudo apt update')" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50/50 transition group">
+                                <div class="flex justify-between items-center">
+                                    <code class="font-mono font-bold text-amber-700 text-sm">sudo apt update</code>
+                                    <span class="text-xs bg-slate-100 group-hover:bg-amber-200 text-slate-700 px-2 py-0.5 rounded">Çalıştır</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">Yetkili kullanıcı (sudo) olarak yazılım depolarını günceller.</p>
+                            </button>
+
+                            <button onclick="runTerminalCmd('neofetch')" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50/50 transition group">
+                                <div class="flex justify-between items-center">
+                                    <code class="font-mono font-bold text-amber-700 text-sm">neofetch</code>
+                                    <span class="text-xs bg-slate-100 group-hover:bg-amber-200 text-slate-700 px-2 py-0.5 rounded">Çalıştır</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">PARDUS sürümünü ve donanım bilgilerini özetler.</p>
+                            </button>
+
+                            <button onclick="runTerminalCmd('clear')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:bg-slate-100 transition text-xs font-medium text-slate-600 flex items-center justify-center space-x-1">
+                                <i data-lucide="eraser" class="w-4 h-4"></i>
+                                <span>Ekranı Temizle (clear)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Terminal Penceresi -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-xl border border-slate-700 flex-1 flex flex-col min-h-[360px]">
+                            <!-- Terminal Başlık Çubuğu -->
+                            <div class="bg-slate-800 px-4 py-2.5 flex items-center justify-between border-b border-slate-700">
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="font-mono text-xs text-slate-400">kursiyer@pardus: ~</span>
+                                <div class="w-10"></div>
+                            </div>
+
+                            <!-- Terminal Çıktı Alanı -->
+                            <div id="terminal-output" class="p-4 font-mono text-xs sm:text-sm text-emerald-400 space-y-2 overflow-y-auto flex-1 max-h-[300px]">
+                                <div class="text-slate-400">PARDUS GNU/Linux 23.2 (Yirmiüç) Uçbirim Simülatörüne Hoş Geldiniz!</div>
+                                <div class="text-slate-400">Sol taraftaki komutlara tıklayabilir veya aşağıya komut yazıp Enter'a basabilirsiniz. (Yardım için: <span class="text-amber-300">help</span>)</div>
+                            </div>
+
+                            <!-- Terminal Giriş Satırı -->
+                            <form onsubmit="handleTerminalSubmit(event)" class="bg-slate-950 px-4 py-3 border-t border-slate-800 flex items-center space-x-2 font-mono text-xs sm:text-sm">
+                                <span class="text-amber-400 font-bold shrink-0">kursiyer@pardus:~$</span>
+                                <input type="text" id="terminal-input" autocomplete="off" placeholder="Komut yazın (ör: ls)..." class="bg-transparent text-white focus:outline-none w-full font-mono">
+                                <button type="submit" class="text-xs bg-slate-800 hover:bg-slate-700 text-amber-400 px-2.5 py-1 rounded">Gönder</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between">
+                    <button onclick="switchModule(3)" class="text-slate-600 hover:text-slate-900 px-4 py-2.5 rounded-xl font-medium text-sm flex items-center space-x-2">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Önceki Modül</span>
+                    </button>
+                    <button onclick="switchModule(5)" class="bg-amber-500 hover:bg-amber-400 text-slate-900 px-6 py-3 rounded-xl font-bold text-sm flex items-center space-x-2 transition shadow-md">
+                        <span>Son Modül: Öz Değerlendirme Sınavı</span>
+                        <i data-lucide="check-square" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODÜL 5: ÖZ DEĞERLENDİRME & SERTİFİKA -->
+        <section id="module-5" class="module-content hidden space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-100 pb-5 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Modül 05 • Ölçme ve Değerlendirme</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1">Öğrendiklerinizi Pekiştirin</h2>
+                    <p class="text-sm text-slate-600 mt-1">Yetişkin eğitiminde öz değerlendirme, öğrenilenlerin kalıcılığını artırır. 5 soruluk kısa testi tamamlayarak katılım belgenizi oluşturun.</p>
+                </div>
+
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Sorular JS ile yüklenecek -->
+                </div>
+
+                <div class="mt-8 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-100">
+                    <button onclick="switchModule(4)" class="text-slate-600 hover:text-slate-900 px-4 py-2.5 rounded-xl font-medium text-sm flex items-center space-x-2">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Önceki Modül</span>
+                    </button>
+                    <button onclick="evaluateQuiz()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3.5 rounded-xl font-bold text-sm shadow-lg transition flex items-center space-x-2">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                        <span>Testi Tamamla ve Sonucu Gör</span>
+                    </button>
+                </div>
+
+                <!-- Sonuç ve Katılım Belgesi Alanı -->
+                <div id="quiz-result" class="hidden mt-8 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white border-2 border-amber-400 shadow-2xl">
+                    <div class="text-center max-w-2xl mx-auto space-y-4">
+                        <div class="w-16 h-16 bg-amber-400 text-slate-900 rounded-full flex items-center justify-center mx-auto shadow-lg">
+                            <i data-lucide="trophy" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-amber-400">Tebrikler! Eğitimi Tamamladınız</h3>
+                        <p id="score-text" class="text-lg font-medium text-slate-200"></p>
+                        
+                        <!-- İsim Girerek Kişiselleştirilmiş Katılım Kartı -->
+                        <div class="pt-4">
+                            <label class="block text-xs text-slate-400 mb-2">Katılım Belgesinde Görünecek Adınız Soyadınız:</label>
+                            <div class="flex flex-col sm:flex-row gap-2 justify-center">
+                                <input type="text" id="learner-name" placeholder="Adınız Soyadınız" class="px-4 py-2.5 rounded-xl text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                                <button onclick="generateCertificate()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-5 py-2.5 rounded-xl text-sm transition">
+                                    Belgeyi Oluştur
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Önizleme Belgesi -->
+                        <div id="certificate-card" class="hidden mt-6 p-6 bg-white text-slate-900 rounded-xl border-4 border-double border-amber-500 text-center space-y-3 shadow-inner">
+                            <div class="text-xs font-bold uppercase tracking-widest text-amber-600">PARDUS YETİŞKİN EĞİTİMİ PROGRAMI</div>
+                            <h4 class="text-xl font-extrabold text-slate-900">BAŞARI VE KATILIM BELGESİ</h4>
+                            <p class="text-xs text-slate-500">Sayın</p>
+                            <div id="cert-name-display" class="text-2xl font-bold text-slate-800 border-b border-slate-300 inline-block px-8 pb-1">Kursiyer</div>
+                            <p class="text-xs text-slate-600 max-w-md mx-auto">
+                                Milli İşletim Sistemi PARDUS Temel Kullanım ve Özgür Yazılım Farkındalığı modülünü başarıyla tamamlamıştır.
+                            </p>
+                            <div class="pt-2 text-[11px] text-slate-400 font-mono" id="cert-date"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <div>
+                <strong class="text-white">PARDUS Eğitim Materyali</strong> • Yetişkin Eğitimi (Andragoji) İlkelerine Göre Hazırlanmıştır.
+            </div>
+            <div class="flex space-x-4">
+                <button onclick="openModal('egitmen-notu')" class="hover:text-amber-400 transition">Eğitmen Notları</button>
+                <span>•</span>
+                <span>Özgür Yazılım & Açık Kaynak</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Eğitmen Rehberi Modalı -->
+    <div id="modal-egitmen-notu" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                <h3 class="text-xl font-bold text-slate-900 flex items-center space-x-2">
+                    <i data-lucide="graduation-cap" class="w-6 h-6 text-amber-500"></i>
+                    <span>Eğitmen Rehberi & Andragojik Yaklaşım</span>
+                </h3>
+                <button onclick="closeModal('egitmen-notu')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+                <p><strong>Hedef Kitle:</strong> Kamu personeli, öğretmenler, halk eğitimi kursiyerleri ve dijital okuryazarlığını geliştirmek isteyen yetişkinler.</p>
+                <p><strong>Uygulama Önerileri:</strong></p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Ön Yargıları Kırma (Modül 1):</strong> Eğitime başlarken yetişkinlerin "yapamam, zor" kaygılarını gidermek için doğrudan faydalar üzerinde durun.</li>
+                    <li><strong>Eski Bilgilerle İlişkilendirme (Modül 2 & 3):</strong> Sıfırdan bilgisayar öğretmek yerine, bildikleri Windows kavramlarının Pardus'taki karşılıklarını gösterin.</li>
+                    <li><strong>Hata Yapma Özgürlüğü (Modül 4):</strong> Uçbirim simülatöründe bozma korkusu olmadan komut denemelerine izin verin.</li>
+                    <li><strong>Anında Geri Bildirim (Modül 5):</strong> Öz değerlendirme testi ile öğrenme eksiklerini birlikte tartışın.</li>
+                </ul>
+            </div>
+            <div class="pt-4 flex justify-end">
+                <button onclick="closeModal('egitmen-notu')" class="bg-slate-900 text-white px-5 py-2.5 rounded-xl text-sm font-semibold">Anlaşıldı</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Etkileşim Mantığı -->
+    <script>
+        // İkonları Başlat
+        lucide.createIcons();
+
+        // Modül Değiştirme ve İlerleme Takibi
+        let currentModule = 1;
+        function switchModule(moduleNum) {
+            currentModule = moduleNum;
+            
+            // Tüm içerikleri gizle
+            document.querySelectorAll('.module-content').forEach(el => el.classList.add('hidden'));
+            // Seçili modülü göster
+            document.getElementById(`module-${moduleNum}`).classList.remove('hidden');
+
+            // Sekme stillerini güncelle
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-600');
+                const badge = btn.querySelector('span:first-child');
+                badge.classList.remove('bg-amber-100', 'text-amber-700');
+                badge.classList.add('bg-slate-100', 'text-slate-600');
+            });
+
+            const activeTab = document.getElementById(`tab-${moduleNum}`);
+            activeTab.classList.add('tab-active');
+            activeTab.classList.remove('text-slate-600');
+            const activeBadge = activeTab.querySelector('span:first-child');
+            activeBadge.classList.remove('bg-slate-100', 'text-slate-600');
+            activeBadge.classList.add('bg-amber-100', 'text-amber-700');
+
+            // İlerleme çubuğunu güncelle
+            const progressPercent = moduleNum * 20;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('progress-text').textContent = `Modül ${moduleNum}/5`;
+
+            // Sayfayı eğitim alanına kaydır
+            document.getElementById('egitim-alani').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Modül 1: Kavram Detayları
+        const concepts = {
+            debian: {
+                title: "Debian Tabanı Nedir?",
+                text: "Dünyanın en kararlı ve güvenli Linux dağıtımlarından biri olan Debian altyapısı kullanılır. Bu sayede bilgisayarınız yıllarca yavaşlamadan ve çökmeden çalışır."
+            },
+            depo: {
+                title: "Güvenli Yazılım Deposu",
+                text: "İnternetten rastgele dosya indirip virüs bulaştırma devri biter. Tüm programlar TÜBİTAK ve topluluk tarafından denetlenmiş 'Pardus Yazılım Merkezi' üzerinden tek tıkla kurulur."
+            },
+            xfce: {
+                title: "XFCE ve GNOME Masaüstü Ortamları",
+                text: "Pardus iki farklı görünüm seçeneği sunar. XFCE klasik, hızlı ve eski bilgisayarlarla bile uçan bir arayüzdür. GNOME ise modern ve dokunmatik ekran dostu bir tasarıma sahiptir."
+            },
+            etap: {
+                title: "Pardus ETAP (Etkileşimli Tahta Arayüzü)",
+                text: "Okullardaki akıllı tahtalar için özel geliştirilmiş sürümdür. Kalem uygulamaları, ekran karartma ve dokunmatik kolaylıklarıyla öğretmenlerin işini kolaylaştırır."
+            }
+        };
+
+        function showConcept(key) {
+            const box = document.getElementById('concept-detail');
+            box.innerHTML = `<strong class="text-amber-400 block mb-1">${concepts[key].title}</strong>${concepts[key].text}`;
+        }
+
+        // Modül 2: Masaüstü Öğesi İnceleme
+        const desktopItems = {
+            home: {
+                title: "Ev Dizini (/home/kullanici)",
+                desc: "Windows'taki 'Belgelerim' ve 'Kullanıcılar' klasörünün karşılığıdır. Masaüstü, İndirilenler, Resimler ve Belgeler klasörleriniz burada güvenle saklanır."
+            },
+            store: {
+                title: "Pardus Yazılım Merkezi (Mağaza)",
+                desc: "Tıpkı akıllı telefonlardaki uygulama mağazaları gibidir. İhtiyacınız olan programları aratıp tek tıkla ücretsiz ve virüssüz şekilde kurabilirsiniz."
+            },
+            root: {
+                title: "Dosya Sistemi (Kök Dizin /)",
+                desc: "Windows'taki 'C:\\' sürücüsünün karşılığıdır. Sistem dosyaları burada yer alır. Yetkisiz müdahalelere kapalı olduğu için virüsler sisteme zarar veremez."
+            },
+            trash: {
+                title: "Çöp Kutusu",
+                desc: "Sildiğiniz dosyaların geçici olarak tutulduğu alandır. Yanlışlıkla sildiğiniz belgeleri buradan kolayca geri yükleyebilirsiniz."
+            },
+            menu: {
+                title: "Uygulamalar Menüsü (Başlat)",
+                desc: "Sol alt köşedeki Pardus logosu, Windows'taki 'Başlat' menüsüdür. Tüm programlara kategoriler halinde veya arama çubuğuna yazarak ulaşabilirsiniz."
+            },
+            browser: {
+                title: "Varsayılan İnternet Tarayıcısı (Firefox)",
+                desc: "E-Devlet, bankacılık işlemleri, EBA ve tüm web siteleri sorunsuz çalışır. İsterseniz Google Chrome veya Brave tarayıcılarını da kurabilirsiniz."
+            },
+            office: {
+                title: "LibreOffice Ofis Paketi",
+                desc: "Pardus kurulduğunda içinde hazır gelir. Writer (Word), Calc (Excel) ve Impress (PowerPoint) ile tüm kurum yazışmalarınızı yapabilirsiniz."
+            },
+            tray: {
+                title: "Sistem Çekmecesi (Bildirim Alanı)",
+                desc: "Sağ alt köşede Wi-Fi bağlantısı, ses ayarı, pil durumu, klavye dili ve saat/takvim ayarlarını yönetebileceğiniz alandır."
+            }
+        };
+
+        function inspectDesktop(itemKey) {
+            document.getElementById('desktop-info-title').textContent = desktopItems[itemKey].title;
+            document.getElementById('desktop-info-desc').textContent = desktopItems[itemKey].desc;
+        }
+
+        // Modül 3: Yazılım Karşılaştırma Verileri
+        const softwares = [
+            { cat: 'ofis', win: 'Microsoft Word', pardus: 'LibreOffice Writer', desc: 'Tüm .doc ve .docx dosyalarını açar, düzenler ve doğrudan PDF olarak kaydeder.' },
+            { cat: 'ofis', win: 'Microsoft Excel', pardus: 'LibreOffice Calc', desc: 'Formüller, tablolar, grafikler ve .xlsx dosyalarıyla tam uyumlu çalışır.' },
+            { cat: 'ofis', win: 'Microsoft PowerPoint', pardus: 'LibreOffice Impress', desc: 'Etkileyici sunumlar hazırlamanızı ve .pptx dosyalarını oynatmanızı sağlar.' },
+            { cat: 'internet', win: 'Google Chrome / Edge', pardus: 'Mozilla Firefox / Chrome', desc: 'Hızlı ve güvenli web deneyimi. E-Devlet ve e-İmza uygulamalarıyla uyumludur.' },
+            { cat: 'internet', win: 'Microsoft Outlook', pardus: 'Mozilla Thunderbird', desc: 'Kurumsal ve kişisel e-posta hesaplarınızı tek merkezden yönetmenizi sağlar.' },
+            { cat: 'medya', win: 'Adobe Photoshop', pardus: 'GIMP / Krita', desc: 'Profesyonel fotoğraf düzenleme, afiş tasarımı ve dijital çizim aracıdır.' },
+            { cat: 'medya', win: 'Windows Media Player', pardus: 'VLC Media Player', desc: 'Ek kodek aramadan dünyadaki tüm video ve ses formatlarını sorunsuz oynatır.' },
+            { cat: 'sistem', win: 'Adobe Acrobat Reader', pardus: 'Okular / Evince', desc: 'PDF belgelerini hızlıca açar, üzerine not almanıza ve form doldurmanıza olanak tanır.' },
+            { cat: 'sistem', win: 'WinRAR / WinZip', pardus: 'Engrampa Arşiv Yöneticisi', desc: '.zip, .rar, .7z ve .tar.gz uzantılı sıkıştırılmış dosyaları kolayca açar.' }
+        ];
+
+        function renderSoftware(filter = 'all') {
+            const grid = document.getElementById('software-grid');
+            grid.innerHTML = '';
+            const filtered = filter === 'all' ? softwares : softwares.filter(s => s.cat === filter);
+
+            filtered.forEach(item => {
+                grid.innerHTML += `
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-3">
+                                <span class="bg-slate-200 text-slate-700 px-2.5 py-1 rounded-md font-medium line-through">${item.win}</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-amber-500"></i>
+                                <span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-md font-bold">${item.pardus}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200/60 flex items-center text-[11px] font-semibold text-amber-600">
+                            <i data-lucide="check" class="w-3.5 h-3.5 mr-1"></i> Ücretsiz & Açık Kaynak
+                        </div>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
+        }
+
+        function filterSoftware(cat) {
+            document.querySelectorAll('.sw-filter').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            event.target.classList.remove('bg-slate-100', 'text-slate-700');
+            event.target.classList.add('bg-slate-900', 'text-white');
+            renderSoftware(cat);
+        }
+
+        // İlk yüklemede yazılımları çiz
+        renderSoftware();
+
+        // Modül 4: Terminal Simülatörü
+        const terminalResponses = {
+            'pwd': '/home/kursiyer',
+            'ls': 'Belgeler   İndirilenler   Masaüstü   Müzik   Resimler   Videolar   pardus_notlari.txt',
+            'sudo apt update': '[sudo] kursiyer için parola: ********\nİndir: 1 http://depo.pardus.org.tr/pardus yirmiuc InRelease [28,4 kB]\nİndir: 2 http://depo.pardus.org.tr/guvenlik yirmiuc-deb InRelease [19,1 kB]\nPaket listeleri okunuyor... Bitti!\nTüm paketler güncel.',
+            'neofetch': '       .---.        kursiyer@pardus\n      /     \\       ---------------\n     |  (P)  |      İşletim Sistemi: Pardus GNU/Linux 23.2 x86_64\n      \\     /       Masaüstü: XFCE 4.18\n       \'---\'        Çekirdek: 6.1.0-pardus\n                    Bellek: 1420MiB / 8192MiB (Çok Hafif!)',
+            'help': 'Kullanılabilir komutlar: pwd, ls, sudo apt update, neofetch, clear'
+        };
+
+        function runTerminalCmd(cmd) {
+            const output = document.getElementById('terminal-output');
+            if (cmd === 'clear') {
+                output.innerHTML = '';
+                return;
+            }
+
+            const cleanCmd = cmd.trim().toLowerCase();
+            const response = terminalResponses[cleanCmd] || `bash: ${cmd}: komut bulunamadı. Denemek için 'help' yazabilirsiniz.`;
+
+            output.innerHTML += `
+                <div class="pt-1">
+                    <div class="text-white"><span class="text-amber-400 font-bold">kursiyer@pardus:~$</span> ${cmd}</div>
+                    <pre class="text-emerald-300 whitespace-pre-wrap font-mono text-xs mt-1 leading-relaxed">${response}</pre>
+                </div>
+            `;
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function handleTerminalSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('terminal-input');
+            if (input.value.trim() !== '') {
+                runTerminalCmd(input.value);
+                input.value = '';
+            }
+        }
+
+        // Modül 5: Öz Değerlendirme Sınavı
+        const quizQuestions = [
+            {
+                q: "1. PARDUS işletim sistemi hangi Linux dağıtımı taban alınarak geliştirilmektedir?",
+                options: ["Ubuntu", "Debian", "Fedora", "Arch Linux"],
+                answer: 1
+            },
+            {
+                q: "2. Windows'ta hazırladığınız bir Word (.docx) belgesini PARDUS'ta hangi program ile açıp düzenleyebilirsiniz?",
+                options: ["GIMP", "VLC Media Player", "LibreOffice Writer", "Thunderbird"],
+                answer: 2
+            },
+            {
+                q: "3. PARDUS'ta güvenli ve virüssüz şekilde uygulama kurmak için hangi araç kullanılır?",
+                options: ["Pardus Yazılım Merkezi (Mağaza)", "Denetim Masası", "Kayıt Defteri", "Görev Yöneticisi"],
+                answer: 0
+            },
+            {
+                q: "4. Uçbirim (Terminal) ekranında bulunduğunuz klasördeki dosyaları listelemek için hangi komut kullanılır?",
+                options: ["pwd", "clear", "ls", "mkdir"],
+                answer: 2
+            },
+            {
+                q: "5. Özgür yazılım felsefesine göre PARDUS'un temel avantajı aşağıdakilerden hangisidir?",
+                options: ["Sadece 30 gün ücretsiz olması", "Lisans maliyeti olmaması, güvenli ve açık kaynaklı olması", "Sadece yeni bilgisayarlarda çalışması", "İnternetsiz hiç çalışmaması"],
+                answer: 1
+            }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            quizQuestions.forEach((item, qIndex) => {
+                let optionsHTML = '';
+                item.options.forEach((opt, oIndex) => {
+                    optionsHTML += `
+                        <label class="flex items-center space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="radio" name="q${qIndex}" value="${oIndex}" class="w-4 h-4 text-amber-500 focus:ring-amber-400">
+                            <span class="text-sm text-slate-700">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="p-5 rounded-2xl bg-slate-50/60 border border-slate-200 space-y-3" id="q-box-${qIndex}">
+                        <h4 class="font-bold text-slate-900 text-sm sm:text-base">${item.q}</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${optionsHTML}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        renderQuiz();
+
+        function evaluateQuiz() {
+            let score = 0;
+            quizQuestions.forEach((item, qIndex) => {
+                const selected = document.querySelector(`input[name="q${qIndex}"]:checked`);
+                const box = document.getElementById(`q-box-${qIndex}`);
+                box.classList.remove('border-emerald-500', 'border-rose-400', 'bg-emerald-50/30', 'bg-rose-50/30');
+
+                if (selected && parseInt(selected.value) === item.answer) {
+                    score++;
+                    box.classList.add('border-emerald-500', 'bg-emerald-50/30');
+                } else {
+                    box.classList.add('border-rose-400', 'bg-rose-50/30');
+                }
+            });
+
+            const resultBox = document.getElementById('quiz-result');
+            resultBox.classList.remove('hidden');
+            document.getElementById('score-text').textContent = `5 sorudan ${score} tanesini doğru yanıtladınız! (Başarı Oranı: %${score * 20})`;
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generateCertificate() {
+            const nameInput = document.getElementById('learner-name').value.trim();
+            const displayName = nameInput !== '' ? nameInput : 'Değerli Kursiyerimiz';
+            document.getElementById('cert-name-display').textContent = displayName;
+            
+            const today = new Date();
+            document.getElementById('cert-date').textContent = `Düzenlenme Tarihi: ${today.toLocaleDateString('tr-TR')}`;
+            document.getElementById('certificate-card').classList.remove('hidden');
+        }
+
+        // Modal Kontrolleri
+        function openModal(id) {
+            document.getElementById(`modal-${id}`).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(`modal-${id}`).classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
